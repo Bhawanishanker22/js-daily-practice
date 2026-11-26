@@ -7,16 +7,28 @@
 </head>
 <body>
     <div>
-        <button>
+        <button onclick="
+            calculation += '1';
+            console.log(`calculation ${calculation}`);
+        ">
             1
         </button>
-        <button>
+        <button onclick="
+            calculation +='2';
+            console.log(`calculation ${calculation}`);
+        ">
             2
         </button>
-        <button>
+        <button onclick="
+            calculation +='3';
+            console.log(`calculation ${calculation}`);
+        ">
             3
         </button>
-        <button>
+        <button onclick="
+            calculation +=' + ';
+            console.log(`calculation ${calculation}`);
+        ">
             +
         </button>
         <button>
@@ -27,7 +39,7 @@
         let calculation = '';
 
 
-        
+
         let name = 'Bhawani';
         console.log(`My name is: ${name}`);
         let cost = 5 + 2 * 3 + 9;
