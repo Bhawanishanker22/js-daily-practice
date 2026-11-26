@@ -8,18 +8,9 @@
 <body>
     <script>
         let randomNumber = Math.random();
-        let result;
-        if(randomNumber < 0.5){
-            result = 'heads';
-        } else{
-            result = 'tails';
-        }
+        let result = randomNumber<0.5 ? 'heads' : 'tails';
         let guess = 'heads';
-        if(guess===result){
-            console.log('You win');
-        } else{
-            console.log('You lose');
-        }
+        console.log(guess===result? 'You win' : 'You lose');
     </script>
 </body>
 </html>
