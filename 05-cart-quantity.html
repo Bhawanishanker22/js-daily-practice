@@ -46,13 +46,25 @@
         console.log('cart was reset')
         console.log(`Cart Quantity ${cartQuantity}`);
     ">
-        Reset Quantity
+        Reset Quantity;
     </button>
     <button onclick="
         cartQuantity--;
         console.log(`Cart Quantity ${cartQuantity}`);
     ">
-        Remove from cart
+        Remove from cart;
+    </button>
+    <button onclick="
+        cartQuantity -= 2;
+        console.log(`Cart Quantity ${cartQuantity}`);
+    ">
+        -2;
+    </button>
+    <button onclick="
+        cartQuantity -= 3;
+        console.log(`Cart Quantity ${cartQuantity}`);
+    ">
+        -3;
     </button>
 
     <script>
