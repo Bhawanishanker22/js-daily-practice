@@ -25,6 +25,14 @@
             celsius = (fahrenheit - 32) * 5/9;
             console.log(celsius);
         }
+        function convertTemperature(degree, unit){
+            if(unit === 'c'){
+                convertToFahrenheit(degree);
+            } else{
+                convertToCelsius(degree);
+            }
+        }
+        convertTemperature(42,'c');
         convertToFahrenheit(42);
         convertToCelsius(107.6);
     </script>
