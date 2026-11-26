@@ -63,26 +63,38 @@
     </button>
     <button onclick="
         cartQuantity = 0;
-        console.log('cart was reset')
+        console.log('cart was reset');
         console.log(`Cart Quantity ${cartQuantity}`);
     ">
         Reset Quantity;
     </button>
     <button onclick="
-        cartQuantity--;
-        console.log(`Cart Quantity ${cartQuantity}`);
+        if(cartQuantity - 1 < 0){
+            alert('Not enough item in the cart');
+        } else{
+            cartQuantity--;
+            console.log(`Cart Quantity ${cartQuantity}`);
+        }
     ">
         Remove from cart;
     </button>
     <button onclick="
-        cartQuantity -= 2;
-        console.log(`Cart Quantity ${cartQuantity}`);
+        if(cartQuantity - 2 < 0){
+            alert('Not enough item in the cart');
+        } else{
+            cartQuantity -= 2;
+            console.log(`Cart Quantity ${cartQuantity}`);
+        }
     ">
         -2;
     </button>
     <button onclick="
-        cartQuantity -= 3;
-        console.log(`Cart Quantity ${cartQuantity}`);
+        if(cartQuantity - 3 < 0){
+            alert('Not enough item in the cart');
+        } else{
+            cartQuantity -= 3;
+            console.log(`Cart Quantity ${cartQuantity}`);
+        }
     ">
         -3;
     </button>
