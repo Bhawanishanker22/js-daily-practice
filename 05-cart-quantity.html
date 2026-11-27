@@ -64,8 +64,10 @@
         function updateCartQuantity(value,operator){
             if(cartQuantity + value > 10){
                 alert('The cart is full');
+                return;
             } else if(cartQuantity + value < 0){
                 alert('Not enough in the cart');
+                return;
             } else{
                 cartQuantity += value;
                 console.log(`Cart Quantity ${cartQuantity}`);
