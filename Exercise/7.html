@@ -51,9 +51,13 @@
                 return `${length / 5280} ft`;
             } else if(from === to){
                 return `${length} ${to}`;
-            } 
+            } else if(from !=='km' && from !==  'miles' && from !== 'ft'){
+                return `invalid unit ${from}`;
+            } else if(to !=='km' && to !== 'miles' && to !== 'ft'){
+                return `invalid unit: ${to}`;
+            }
         }
-        console.log(convertLength(30,'miles','ft'));
+        console.log(convertLength(30,'miles','lbs'));
     </script>
 </body>
 </html>
