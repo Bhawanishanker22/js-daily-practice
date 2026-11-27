@@ -18,9 +18,9 @@
     </button>
     <script>
 
-        let score = {
-            wins : 0,
-            loss: 0
+        const score1 = JSON.parse(localStorage.getItem('score1')) || {
+                wins : 0,
+                loss: 0
         };
 
         function playGame(guess){
@@ -28,11 +28,13 @@
             const result = randomNumber < 0.5 ? 'heads' : 'tails';
             console.log(guess===result? 'You win!' : 'You lose!');
             if(guess === result){
-                score.wins++;
+                score1.wins++;
             } else{
-                score.loss++;
+                score1.loss++;
             }
-            console.log(score);
+            console.log(score1);
+
+            localStorage.setItem('score1',JSON.stringify(score1));
         }
     </script>
 </body>
