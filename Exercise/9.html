@@ -8,10 +8,21 @@
 <body>
     <button>9a</button>
     <button class="js-button-b">9b</button>
+    <br>
+
+    <button onclick="
+        document.querySelector('.js-choice').innerHTML = 'You choose: heads';
+    ">heads</button>
+    <button onclick="
+        document.querySelector('.js-choice').innerHTML = 'You choose: tails';
+    ">tails</button>
+    <p class="js-choice"></p>
 
     <script>
         console.log(document.querySelector('button'));
-        document.querySelector('.js-button-b').innerHTML = '9b done!';
+        document.querySelector('.js-button-b')
+            .innerHTML = '9b done!';
+            
     </script>
 </body>
 </html>
