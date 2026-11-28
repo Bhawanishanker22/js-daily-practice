@@ -15,7 +15,9 @@
 
 
     <p>Amazon shipping Calculator</p>
-    <input type="text" placeholder="Cost of order" class="js-cost-input">
+    <input type="text" placeholder="Cost of order" class="js-cost-input" onkeydown="
+        console.log('typing');
+    ">
     <button onclick="
         CalculateTotal();
     ">Calculate</button>

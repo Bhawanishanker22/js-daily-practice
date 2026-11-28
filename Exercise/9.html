@@ -18,6 +18,13 @@
     ">tails</button>
     <p class="js-choice"></p>
 
+    <input class="js-name-input" type="text" placeholder="Enter your name">
+    <button onclick="
+        const inputElement = document.querySelector('.js-name-input');
+        document.querySelector('.js-message').innerHTML = `Your name is: ${inputElement.value}`;
+    ">Submit</button>
+    <p class="js-message"></p>
+
     <script>
         console.log(document.querySelector('button'));
         document.querySelector('.js-button-b')
