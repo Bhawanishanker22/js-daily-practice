@@ -28,6 +28,11 @@
     ">Submit</button>
     <p class="js-message"></p>
 
+    <input type="text" class="input" onkeyup="
+        display();
+    ">
+    <p class="output"></p>
+
     <script>
         console.log(document.querySelector('button'));
         document.querySelector('.js-button-b')
@@ -37,7 +42,10 @@
             
             const inputElement = document.querySelector('.js-name-input');
             document.querySelector('.js-message').innerHTML = `Your name is: ${inputElement.value}`;
-            
+        }
+        function display(){
+            let c = document.querySelector('.input').value;
+            document.querySelector('.output').innerHTML = c;
         }
             
     </script>
