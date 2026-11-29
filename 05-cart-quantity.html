@@ -7,7 +7,7 @@
 </head>
 <body>
     <button onclick="
-        console.log(`Cart Quantity ${cartQuantity}`);
+        displayCartQuantity();
     ">
         Show Quantity
     </button>
@@ -40,6 +40,8 @@
         cartQuantity = 0;
         console.log('cart was reset');
         console.log(`Cart Quantity ${cartQuantity}`);
+
+        displayCartQuantity();
     ">
         Reset Quantity;
     </button>
@@ -58,9 +60,13 @@
     ">
         -3;
     </button>
+    <p class="js-cart-quantity"></p>
 
     <script>
         let cartQuantity = 0;
+
+        displayCartQuantity();
+
         function updateCartQuantity(value,operator){
             if(cartQuantity + value > 10){
                 alert('The cart is full');
@@ -72,6 +78,10 @@
                 cartQuantity += value;
                 console.log(`Cart Quantity ${cartQuantity}`);
             }
+        }
+
+        function displayCartQuantity(){
+            document.querySelector('.js-cart-quantity').innerHTML = `Cart Quantiti: ${cartQuantity}`;
         }
     </script>
 </body>
