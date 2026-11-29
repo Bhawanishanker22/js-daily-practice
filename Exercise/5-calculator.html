@@ -7,6 +7,7 @@
 </head>
 <body>
     <div>
+        <p class="js-calculation"></p>
         <p>
             <button onclick="
                 updateCalculation('1');
@@ -57,11 +58,12 @@
                 updateCalculation('0');
             ">0</button>
             <button onclick="
-                updateCalculation(' . ');
+                updateCalculation('.');
             ">.</button>
             <button onclick="
                 calculation = eval(calculation);
-                console.log(calculation);
+                // console.log(calculation);
+                displayCalculation();
 
                 localStorage.setItem('calculation', calculation);
             ">=</button>
@@ -73,7 +75,8 @@
         <p>
         <button onclick="
             calculation = '';
-            console.log(calculation);
+            // console.log(calculation);
+            displayCalculation();
             localStorage.setItem('calculation', calculation);
         ">Clear</button>
         </p>
@@ -83,10 +86,17 @@
 
         let calculation = localStorage.getItem('calculation') || '';
 
+        displayCalculation();
+
         function updateCalculation(value){
             calculation += value;
-            console.log(calculation);
+            // console.log(calculation);
+            displayCalculation();
             localStorage.setItem('calculation', calculation);
+        }
+
+        function displayCalculation(){
+            document.querySelector('.js-calculation').innerHTML = calculation;
         }
 
 
