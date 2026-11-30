@@ -48,7 +48,25 @@
             let num = num1[i];
             num2.push(num + 1);
         }
-        console.log(num2);
+        // console.log(num2);
+
+        function addOne(array){
+            const result = [];
+            for(let i = 0; i < array.length; i++){
+                result.push(array[i]+1);
+            }
+            return result;
+        }
+        // console.log(addOne([1,2,3,4,-4]));
+
+        function addNum(array,num){
+            const result = [];
+            for(let i = 0; i <array.length; i++){
+                result.push(array[i]+num);
+            }
+            return result;
+        }
+        console.log(addNum([1,2,6,4,-6],4));
     </script>
 </body>
 </html>
