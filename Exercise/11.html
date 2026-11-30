@@ -111,8 +111,22 @@
             return result;
         }
         // console.log(minMax([1,2,4,6,-7]));
-        console.log(minMax([]));
-        console.log(minMax([2]));
+        // console.log(minMax([]));
+        // console.log(minMax([2]));
+
+        function countWords(words){
+            const result = {};
+            for(let i = 0; i < words.length; i++){
+                const word = words[i];
+                if(!result[word]){
+                    result[word] = 1;
+                } else{
+                    result[word]++;
+                }
+            }
+            return result;
+        }
+        console.log(countWords(['apple','orange','banana','apple','apple']));
 
 
     </script>
