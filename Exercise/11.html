@@ -12,6 +12,11 @@
         const nums = [10,20,30];
         nums[nums.length-1] = 99;
         console.log(nums);
+        function returnLastValue(array){
+            const lastDigit = array.length-1;
+            return array[lastDigit];
+        }
+        console.log(returnLastValue([1,2,4,'hello']));
     </script>
 </body>
 </html>
