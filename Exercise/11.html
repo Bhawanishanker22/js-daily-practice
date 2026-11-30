@@ -90,22 +90,31 @@
 
         function minMax(nums){
             const result = {
-                max: -Infinity,
-                min: Infinity
+                max: null,
+                min: null
             };
+            // if(nums.length == 0){
+            //     result.max = null;
+            //     result.min = null;
+            //     return result;
+            // }
 
             for(let i = 0; i <nums.length; i++){
                 const value = nums[i]
-                if(value>result.max){
+                if(result.max === null || value > result.max){
                     result.max = nums[i];
                 }
-                if(value < result.min){
+                if(result.min === null || value < result.min){
                     result.min = nums[i];
                 }
             }
             return result;
         }
-        console.log(minMax([1,2,4,6,-7]));
+        // console.log(minMax([1,2,4,6,-7]));
+        console.log(minMax([]));
+        console.log(minMax([2]));
+
+
     </script>
 </body>
 </html>
