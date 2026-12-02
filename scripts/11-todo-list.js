@@ -1,13 +1,22 @@
-const todoList = ['make dinner', 'wash dishes'];
+const todoList = [{
+    name: 'make dinner',
+    dueDate: '22-12-2026'
+ }, { 
+    name: 'wash dishes',
+    dueDate: '22-12-2026'
+}];
 
 renderTodoList();
 function renderTodoList(){
     let todoListHTML = '';
     for(let i = 0; i<todoList.length;i++){
-        const todo = todoList[i];
+        const todoObject = todoList[i];
+        // const name = todoObject.name;
+        // const dueDate = todoObject.dueDate;
+        const { name, dueDate } = todoObject;
         const html = `
             <p>
-                ${todo} 
+                ${name} ${dueDate} 
                 <button onclick="
                     todoList.splice(${i},1);
                     renderTodoList();
