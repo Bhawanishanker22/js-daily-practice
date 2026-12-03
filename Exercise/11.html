@@ -128,15 +128,15 @@
         }
         console.log(countWords(['apple','orange','banana','apple','apple']));
 
-        let array = ['hello', 'world','search','good'];
-        for(let i = 0; i< array.length;i++){
-            if(array[i]==='search'){
-                console.log(i);
+        let words = ['hello', 'world','search','good','search'];
+        let index = -1;
+        for(let i = 0; i< words.length;i++){
+            if(words[i]==='search'){
+                index = i;
                 break;
-            } else{
-                console.log(-1);
             }
         }
+        console.log(index);
 
 
     </script>
