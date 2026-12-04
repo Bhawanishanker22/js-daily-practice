@@ -152,8 +152,9 @@
         console.log(findIndex(['hello', 'world','search','good','search'], 'good'));
 
         function removeEgg(foods){
+            const foodcopy = foods.slice();
+            const reverseFood = foodcopy.reverse();
             const result = [];
-            const reverseFood = foods.reverse();
             let count = 0;
             for(let i = 0; i < reverseFood.length; i++){
                 if(reverseFood[i]==='egg' && count < 2){
@@ -165,8 +166,10 @@
             return result.reverse();
         }
 
+        const foods = ['apple','egg','banana','egg','mango','egg'];
 
-        console.log(removeEgg(['apple','egg','banana','egg','mango','egg']));
+        console.log(removeEgg(foods));
+        console.log(foods);
 
 
     </script>
