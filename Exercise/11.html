@@ -153,16 +153,20 @@
 
         function removeEgg(foods){
             const result = [];
+            let count = 0;
             for(let i = 0; i < foods.length; i++){
                 if(foods[i]==='egg'){
-                    continue;
+                    count++;
+                    if(count > 2){
+                        continue;
+                    }
                 }
                 result.push(foods[i]);
             }
             return result;
         }
 
-        console.log(removeEgg(['apple','egg','banana','egg','mango']));
+        console.log(removeEgg(['apple','egg','banana','egg','mango','egg']));
 
 
     </script>
