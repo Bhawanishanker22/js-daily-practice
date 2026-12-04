@@ -153,18 +153,18 @@
 
         function removeEgg(foods){
             const result = [];
+            const reverseFood = foods.reverse();
             let count = 0;
-            for(let i = 0; i < foods.length; i++){
-                if(foods[i]==='egg'){
+            for(let i = 0; i < reverseFood.length; i++){
+                if(reverseFood[i]==='egg' && count < 2){
                     count++;
-                    if(count > 2){
-                        continue;
-                    }
+                    continue;
                 }
-                result.push(foods[i]);
+                result.push(reverseFood[i]);
             }
-            return result;
+            return result.reverse();
         }
+
 
         console.log(removeEgg(['apple','egg','banana','egg','mango','egg']));
 
