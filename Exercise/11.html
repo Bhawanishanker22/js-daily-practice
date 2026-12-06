@@ -142,12 +142,23 @@
             let index = -1;
             for(let i = 0; i< array.length;i++){
                 if(array[i]===word){
-                    index = i;
-                    break;
+                    return i;
                 }
             }    
-            return index;        
+            return -1;        
         }
+        function unique(array){
+            const result = [];
+            for(let i = 0; i< array.length; i++){
+                const word = array[i];
+                if(findIndex(result,word) === -1){
+                    result.push(array[i]);
+                }
+            }
+            return result;
+        }
+        console.log(unique(['red','blue','green','blue','green']));
+
 
         console.log(findIndex(['hello', 'world','search','good','search'], 'good'));
 
@@ -168,22 +179,21 @@
 
         const foods = ['apple','egg','banana','egg','mango','egg'];
 
-        console.log(removeEgg(foods));
-        console.log(foods);
+        // console.log(removeEgg(foods));
+        // console.log(foods);
 
         for(let i = 0; i <= 20; i++){
             if(i % 3 === 0){
-                console.log('Fizz');
+                // console.log('Fizz');
+            } else if(i % 5 === 0){
+                // console.log('Buzz');
+            } else if(i % 3 === 0 && i % 5 === 0){
+                // console.log('FizzBuzz');
+            } else{
+                // console.log(i);
             }
-            if(i % 5 === 0){
-                console.log('Buzz');
-            }
-            if(i % 3 === 0 && i % 5 === 0){
-                console.log('FizzBuzz');
-            }
-            console.log(i);
         }
-        
+
 
 
     </script>
