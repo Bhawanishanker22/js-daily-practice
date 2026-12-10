@@ -1,87 +1,94 @@
 let score = JSON.parse(localStorage.getItem('score')) || {
-            wins: 0,
-            losses: 0,
-            ties: 0
-        };
+    wins: 0,
+    losses: 0,
+    ties: 0
+};
 
-        updateScoreElement();
+updateScoreElement();
 
-        /*if(!score){
-            score = {
-                wins: 0,
-                losses: 0,
-                ties: 0
-            }
-        } */
+/*if(!score){
+    score = {
+        wins: 0,
+        losses: 0,
+        ties: 0
+    }
+} */
 
-        function playGame(playerMove){
-            const computerMove = pickComputerMove();
+function playGame(playerMove){
+    const computerMove = pickComputerMove();
 
-            let result='';
+    let result='';
 
-            if(playerMove === 'Scissors'){
-                if(computerMove === 'rock'){
-                    result = 'You lose.';
-                } else if(computerMove === 'paper'){
-                    result = 'You win.';
-                } else if(computerMove === 'Scissors'){
-                    result = 'Tie.';
-                }
-                
-            } else if(playerMove === 'paper'){
-                if(computerMove === 'rock'){
-                    result = 'You win.';
-                } else if(computerMove === 'paper'){
-                    result = 'Tie.';
-                } else if(computerMove === 'Scissors'){
-                    result = 'You lose.';
-                }
-
-            } else if(playerMove === 'rock'){
-                if(computerMove === 'rock'){
-                    result = 'tie.';
-                } else if(computerMove === 'paper'){
-                    result = 'You lose.';
-                } else if(computerMove === 'Scissors'){
-                    result = 'You win.';
-                }
-            }
-
-            if(result === 'You win.'){
-                score.wins += 1;
-            } else if(result === 'You lose.'){
-                score.losses += 1;
-            } else if(result === 'tie.'){
-                score.ties += 1;
-            }
-
-            localStorage.setItem('score', JSON.stringify(score));
-
-            updateScoreElement();
-            document.querySelector('.js-result').innerHTML = result;
-
-            document.querySelector('.js-moves').innerHTML = `You You 
-        <img class="move-icon" src="images/${playerMove}-emoji.png" alt="">
-        <img class="move-icon" src="images/${computerMove}-emoji.png" alt="">
-        computer`;
-
+    if(playerMove === 'Scissors'){
+        if(computerMove === 'rock'){
+            result = 'You lose.';
+        } else if(computerMove === 'paper'){
+            result = 'You win.';
+        } else if(computerMove === 'Scissors'){
+            result = 'Tie.';
+        }
+        
+    } else if(playerMove === 'paper'){
+        if(computerMove === 'rock'){
+            result = 'You win.';
+        } else if(computerMove === 'paper'){
+            result = 'Tie.';
+        } else if(computerMove === 'Scissors'){
+            result = 'You lose.';
         }
 
-        function updateScoreElement(){
-            document.querySelector('.js-score')
-                .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, ties: ${score.ties}`;
+    } else if(playerMove === 'rock'){
+        if(computerMove === 'rock'){
+            result = 'tie.';
+        } else if(computerMove === 'paper'){
+            result = 'You lose.';
+        } else if(computerMove === 'Scissors'){
+            result = 'You win.';
         }
+    }
 
-        function pickComputerMove(){
-            const randomNumber = Math.random();
+    if(result === 'You win.'){
+        score.wins += 1;
+    } else if(result === 'You lose.'){
+        score.losses += 1;
+    } else if(result === 'tie.'){
+        score.ties += 1;
+    }
 
-            let computerMove = '';
-            if(randomNumber<1/3){
-                computerMove = 'rock';
-            } else if(randomNumber >= 1/3 && randomNumber<2/3){
-                computerMove = 'paper';
-            } else if(randomNumber >= 2/3 && randomNumber<1){
-                computerMove = 'Scissors';
-            }
-            return computerMove;
-        }
+    localStorage.setItem('score', JSON.stringify(score));
+
+    updateScoreElement();
+    document.querySelector('.js-result').innerHTML = result;
+
+    document.querySelector('.js-moves').innerHTML = `You You 
+<img class="move-icon" src="images/${playerMove}-emoji.png" alt="">
+<img class="move-icon" src="images/${computerMove}-emoji.png" alt="">
+computer`;
+
+}
+
+function updateScoreElement(){
+    document.querySelector('.js-score')
+        .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, ties: ${score.ties}`;
+}
+
+function pickComputerMove(){
+    const randomNumber = Math.random();
+
+    let computerMove = '';
+    if(randomNumber<1/3){
+        computerMove = 'rock';
+    } else if(randomNumber >= 1/3 && randomNumber<2/3){
+        computerMove = 'paper';
+    } else if(randomNumber >= 2/3 && randomNumber<1){
+        computerMove = 'Scissors';
+    }
+    return computerMove;
+}
+
+function autoPlay(){
+    setInterval(function(){
+        const playerMove = pickComputerMove();
+        playGame(playerMove);
+    },1000)
+}
