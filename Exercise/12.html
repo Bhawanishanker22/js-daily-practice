@@ -12,6 +12,7 @@
     <script>
         function updateButton(){
             const button = document.querySelector('.js-button');
+            button.innerHTML = 'Loading...';
             setTimeout(function(){
                 button.innerHTML = 'Finished!';
             },1000);
